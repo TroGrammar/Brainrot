@@ -1,0 +1,135 @@
+{
+  "ClassName": "Model",
+  "Children": [
+    {
+      "ClassName": "Part",
+      "Name": "GreenFloor",
+      "Properties": {
+        "Anchored": true,
+        "Size": [395, 1, 145],
+        "Position": [0.5, 0.5, 37.5],
+        "Color": [0.0, 0.784, 0.0],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "BackWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [423, 52, 14],
+        "Position": [0.5, 26, -42],
+        "Color": [0.8, 0.518, 0.439],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "BaseLeftWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [14, 52, 145],
+        "Position": [-204, 26, 37.5],
+        "Color": [0.902, 0.549, 0.235],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "BaseRightWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [14, 52, 145],
+        "Position": [205, 26, 37.5],
+        "Color": [0.706, 0.431, 0.361],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "FrontWallLeft",
+      "Properties": {
+        "Anchored": true,
+        "Size": [67, 52, 14],
+        "Position": [-163, 26, 117],
+        "Color": [0.8, 0.518, 0.439],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "FrontWallRight",
+      "Properties": {
+        "Anchored": true,
+        "Size": [67, 52, 14],
+        "Position": [164, 26, 117],
+        "Color": [0.8, 0.518, 0.439],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "StripLeftWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [14, 52, 2105],
+        "Position": [-137, 26, 1142.5],
+        "Color": [0.902, 0.549, 0.235],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "StripRightWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [14, 52, 2105],
+        "Position": [138, 26, 1142.5],
+        "Color": [0.706, 0.431, 0.361],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "EndWall",
+      "Properties": {
+        "Anchored": true,
+        "Size": [288, 52, 14],
+        "Position": [0.5, 26, 2202],
+        "Color": [0.8, 0.518, 0.439],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "StripPreview",
+      "Properties": {
+        "Anchored": true,
+        "Size": [260, 1, 2105],
+        "Position": [0.5, 0.5, 1142.5],
+        "Color": [0.5, 0.5, 0.5],
+        "Material": "Plastic",
+        "TopSurface": "Smooth",
+        "BottomSurface": "Smooth"
+      }
+    }
+  ]
+}

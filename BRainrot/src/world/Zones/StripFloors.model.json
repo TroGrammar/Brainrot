@@ -1,0 +1,641 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "Name": "Section1_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 235],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0, 0.784, 0],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section1_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 235],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section2_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 500],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [1, 0.784, 0],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section2_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 500],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section3_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 765],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [1, 0.392, 0],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section3_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 765],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section4_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 1030],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [1, 0.196, 0.196],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section4_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 1030],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section5_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 1295],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.784, 0, 0.784],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section5_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 1295],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section6_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 1560],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.392, 0.196, 0.784],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section6_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 1560],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section7_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 1825],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0, 0.588, 1],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section7_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 1825],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "Section8_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 250],
+        "Position": [0.5, 0.5, 2090],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0, 0.784, 0.784],
+        "Material": "Plastic",
+        "TopSurface": "Studs",
+        "BottomSurface": "Inlet"
+      }
+    },
+    {
+      "Name": "Section8_Marker",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [20, 0.5, 20],
+        "Position": [0.5, 1.25, 2090],
+        "Anchored": true,
+        "CanCollide": false,
+        "Color": [1, 1, 1],
+        "Material": "Neon",
+        "Transparency": 0.3
+      }
+    },
+    {
+      "Name": "SafeZone1_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 367.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone1_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 360.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone1_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 374.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone1_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 367.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone1_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 367.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone2_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 632.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone2_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 625.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone2_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 639.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone2_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 632.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone2_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 632.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone3_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 897.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone3_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 890.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone3_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 904.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone3_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 897.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone3_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 897.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone4_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 1162.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone4_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1155.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone4_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1169.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone4_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 1162.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone4_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 1162.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone5_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 1427.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone5_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1420.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone5_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1434.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone5_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 1427.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone5_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 1427.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone6_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 1692.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone6_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1685.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone6_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1699.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone6_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 1692.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone6_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 1692.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone7_Floor",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 1, 15],
+        "Position": [0.5, -5.5, 1957.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.314, 0.314, 0.314],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone7_WallBack",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1950.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone7_WallFront",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [260, 6, 1],
+        "Position": [0.5, -2.5, 1964.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone7_WallLeft",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [-129.5, -2.5, 1957.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    },
+    {
+      "Name": "SafeZone7_WallRight",
+      "ClassName": "Part",
+      "Properties": {
+        "Size": [1, 6, 15],
+        "Position": [130.5, -2.5, 1957.5],
+        "Anchored": true,
+        "CanCollide": true,
+        "Color": [0.235, 0.235, 0.235],
+        "Material": "Concrete"
+      }
+    }
+  ]
+}

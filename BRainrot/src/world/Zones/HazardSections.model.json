@@ -1,0 +1,109 @@
+{
+  "ClassName": "Folder",
+  "Children": [
+    {
+      "ClassName": "Part",
+      "Name": "Section1",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 235],
+        "Color": [0.0, 0.784, 0.0],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section2",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 500],
+        "Color": [1.0, 0.784, 0.0],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section3",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 765],
+        "Color": [1.0, 0.392, 0.0],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section4",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 1030],
+        "Color": [1.0, 0.196, 0.196],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section5",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 1295],
+        "Color": [0.784, 0.0, 0.784],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section6",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 1560],
+        "Color": [0.392, 0.196, 0.784],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section7",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 1825],
+        "Color": [0.0, 0.588, 1.0],
+        "Material": "ForceField"
+      }
+    },
+    {
+      "ClassName": "Part",
+      "Name": "Section8",
+      "Properties": {
+        "Anchored": true,
+        "CanCollide": false,
+        "Transparency": 1,
+        "Size": [260, 50, 250],
+        "Position": [0.5, 25, 2090],
+        "Color": [0.0, 0.784, 0.784],
+        "Material": "ForceField"
+      }
+    }
+  ]
+}

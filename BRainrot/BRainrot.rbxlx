@@ -1,0 +1,1018 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="Folder" referent="2">
+        <Properties>
+          <string name="Name">Confgs</string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="3">
+        <Properties>
+          <string name="Name">Events</string>
+        </Properties>
+        <Item class="ModuleScript" referent="4">
+          <Properties>
+            <string name="Name">DeliveryEvent</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="5">
+          <Properties>
+            <string name="Name">ParcelEvent</string>
+            <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local parcelEvent = ReplicatedStorage:FindFirstChild("ParcelEvent")
+
+if not parcelEvent then
+    parcelEvent = Instance.new("RemoteEvent")
+    parcelEvent.Name = "ParcelEvent"
+    parcelEvent.Parent = ReplicatedStorage
+end
+
+return parcelEvent
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="6">
+          <Properties>
+            <string name="Name">TrollEvent</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="7">
+          <Properties>
+            <string name="Name">UIEvent</string>
+            <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local uiEvent = ReplicatedStorage:FindFirstChild("UIEvent")
+
+if not uiEvent then
+	uiEvent = Instance.new("RemoteEvent")
+	uiEvent.Name = "UIEvent"
+	uiEvent.Parent = ReplicatedStorage
+end
+
+return uiEvent
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="8">
+        <Properties>
+          <string name="Name">Modules</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="9">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="10">
+      <Properties>
+        <string name="Name">Server</string>
+      </Properties>
+      <Item class="Folder" referent="11">
+        <Properties>
+          <string name="Name">Data</string>
+        </Properties>
+        <Item class="ModuleScript" referent="12">
+          <Properties>
+            <string name="Name">DataStoreHandler</string>
+            <string name="Source"><![CDATA[local DataStoreService = game:GetService("DataStoreService")
+
+local dataFolder = assert(script.Parent, "DataStoreHandler must be parented under Data")
+local playerDataModule = dataFolder:WaitForChild("PlayerData") :: ModuleScript
+local PlayerData = require(playerDataModule)
+
+local DataStoreHandler = {}
+local PLAYER_DATASTORE = DataStoreService:GetDataStore("BrainrotPlayerData_v1")
+
+function DataStoreHandler:Load(player)
+	local key = "Player_" .. player.UserId
+	local success, data = pcall(function()
+		return PLAYER_DATASTORE:GetAsync(key)
+	end)
+
+	if success and data ~= nil then
+		return data
+	end
+
+	return PlayerData:GetDefaultData()
+end
+
+function DataStoreHandler:Save(player, data)
+	local key = "Player_" .. player.UserId
+	pcall(function()
+		PLAYER_DATASTORE:SetAsync(key, data)
+	end)
+end
+
+return DataStoreHandler
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="13">
+          <Properties>
+            <string name="Name">PlayerData</string>
+            <string name="Source"><![CDATA[local PlayerData = {}
+
+-- Default data for new players
+PlayerData.DefaultData = {
+    -- Currencies
+    Money = 100,
+    Premium = 0,
+    Tickets = 0,
+
+    -- Upgrades
+    BackpackLevel = 1,
+    ShoesLevel = 1,
+
+    ParcelMachine = {
+        Speed = 1,
+        Capacity = 1, -- placeholder for future 3-parcel Gamepass
+        RarityBoost = 0,
+    },
+
+    -- Traits (all locked at start)
+    UnlockedTraits = {
+        Screamer = false,
+        Heavy = false,
+        Explosive = false,
+        Hyperactive = false,
+        Parasitic = false,
+    },
+
+    -- Zones (SafeZone unlocked by default)
+    UnlockedZones = {
+        SafeZone = true,
+        RiskZone = false,
+        ExtremeZone = false,
+    },
+
+    -- Zone unlock costs (TEMPORARY for testing)
+    ZoneCosts = {
+        RiskZone = 100, -- temporary test values
+        ExtremeZone = 100, -- temporary test values
+    },
+
+    -- Parcel slots (10 fixed slots)
+    ParcelSlots = {
+        [1] = nil,
+        [2] = nil,
+        [3] = nil,
+        [4] = nil,
+        [5] = nil,
+        [6] = nil,
+        [7] = nil,
+        [8] = nil,
+        [9] = nil,
+        [10] = nil,
+    },
+
+    -- Starter tools
+    Tools = {
+        ["basic bag"] = true,
+        ["stick"] = true,
+    },
+}
+
+-- Deep copy utility
+local function deepCopy(tbl)
+    local copy = {}
+    for k, v in pairs(tbl) do
+        if type(v) == "table" then
+            copy[k] = deepCopy(v)
+        else
+            copy[k] = v
+        end
+    end
+    return copy
+end
+
+function PlayerData:GetDefaultData()
+    return deepCopy(self.DefaultData)
+end
+
+return PlayerData
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="14">
+        <Properties>
+          <string name="Name">Delivery</string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="15">
+        <Properties>
+          <string name="Name">GameSystems</string>
+        </Properties>
+        <Item class="Script" referent="16">
+          <Properties>
+            <string name="Name">ParcelMachine</string>
+            <token name="RunContext">0</token>
+            <string name="Source">local PlayerManager = require(script.Parent.Parent.Players:WaitForChild("PlayerManagerModule"))
+
+PlayerManager.Init()</string>
+          </Properties>
+        </Item>
+        <Item class="Script" referent="17">
+          <Properties>
+            <string name="Name">ParcelMachineButton</string>
+            <token name="RunContext">0</token>
+            <string name="Source">local Workspace = game.Workspace
+if not Workspace then
+    return
+end
+
+local ParcelMachine = require(script.Parent:WaitForChild("ParcelMachineModule"))
+
+local parcelMachineModel = Workspace:FindFirstChild("ParcelMachine")
+if not parcelMachineModel then
+    warn("[ParcelMachineButton] Workspace.ParcelMachine not found")
+    return
+end
+
+local buttonPart = parcelMachineModel:WaitForChild("Button") :: BasePart
+local clickDetector = buttonPart:WaitForChild("ClickDetector") :: ClickDetector
+
+clickDetector.MouseClick:Connect(function(player)
+    ParcelMachine.GenerateParcel(player)
+end)</string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="18">
+          <Properties>
+            <string name="Name">ParcelMachineModule</string>
+            <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local UIEvent = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Events"):WaitForChild("UIEvent"))
+local PlayerManager = require(script.Parent.Parent.Players:WaitForChild("PlayerManagerModule"))
+local ParcelEvent = ReplicatedStorage:FindFirstChild("ParcelEvent")
+
+local ParcelMachine = {}
+
+local function getSlotState(data)
+    local state = table.create(10)
+    for index = 1, 10 do
+        state[index] = data.ParcelSlots[index] ~= nil
+    end
+    return state
+end
+
+function ParcelMachine.GenerateParcel(player)
+    local playerData = PlayerManager.GetPlayerDataTable()
+    local data = playerData[player]
+    if not data then
+        return
+    end
+
+    local emptySlot
+    for i = 1, 10 do
+        if data.ParcelSlots[i] == nil then
+            emptySlot = i
+            break
+        end
+    end
+
+    if not emptySlot then
+        UIEvent:FireClient(player, "You do not have enough slots!")
+        return
+    end
+
+    data.ParcelSlots[emptySlot] = {
+        Trait = "Screamer",
+        Rarity = "Common",
+        ValueMultiplier = 1.0,
+    }
+
+    if ParcelEvent and ParcelEvent:IsA("RemoteEvent") then
+        ParcelEvent:FireClient(player, "SlotsSync", getSlotState(data))
+    end
+end
+
+return ParcelMachine
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="Script" referent="19">
+          <Properties>
+            <string name="Name">ParcelOpening</string>
+            <token name="RunContext">0</token>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local ParcelEvent = ReplicatedStorage:FindFirstChild("ParcelEvent")
+if not ParcelEvent then
+    ParcelEvent = Instance.new("RemoteEvent")
+    ParcelEvent.Name = "ParcelEvent"
+    ParcelEvent.Parent = ReplicatedStorage
+end
+
+local gameSystemsFolder = assert(script.Parent, "ParcelOpening must be under GameSystems")
+local serverFolder = assert(gameSystemsFolder.Parent, "GameSystems folder must be under Server")
+local playersFolder = serverFolder:WaitForChild("Players")
+local playerManagerModule = playersFolder:WaitForChild("PlayerManagerModule") :: ModuleScript
+local PlayerManager = require(playerManagerModule)
+PlayerManager.Init()
+
+local VALID_TRAITS = {
+    Screamer = true,
+    Heavy = true,
+    Explosive = true,
+    Hyperactive = true,
+    Parasitic = true,
+}
+
+local function getSlotState(data)
+    local state = table.create(10)
+    for index = 1, 10 do
+        state[index] = data.ParcelSlots[index] ~= nil
+    end
+    return state
+end
+
+local function sendSlotSync(player)
+    local playerData = PlayerManager.GetPlayerDataTable()
+    local data = playerData[player]
+    if not data then
+        for _ = 1, 20 do
+            task.wait(0.1)
+            data = playerData[player]
+            if data then
+                break
+            end
+        end
+        if not data then
+            return
+        end
+    end
+
+    ParcelEvent:FireClient(player, "SlotsSync", getSlotState(data))
+end
+
+local function openParcel(player, slotIndex)
+    local playerData = PlayerManager.GetPlayerDataTable()
+    local data = playerData[player]
+    if not data then
+        return
+    end
+
+    if type(slotIndex) ~= "number" then
+        return
+    end
+
+    slotIndex = math.floor(slotIndex)
+    if slotIndex < 1 or slotIndex > 10 then
+        return
+    end
+
+    local parcel = data.ParcelSlots[slotIndex]
+    if parcel == nil then
+        return
+    end
+
+    local traitName = parcel.Trait
+    local rarity = parcel.Rarity or "Common"
+
+    if type(traitName) == "string" and VALID_TRAITS[traitName] == true then
+        if data.UnlockedTraits[traitName] == false then
+            data.UnlockedTraits[traitName] = true
+        end
+    end
+
+    data.ParcelSlots[slotIndex] = nil
+
+    ParcelEvent:FireClient(player, "ParcelOpened", slotIndex, traitName, rarity)
+    ParcelEvent:FireClient(player, "SlotsSync", getSlotState(data))
+end
+
+ParcelEvent.OnServerEvent:Connect(function(player, action, slotIndex)
+    if action == "OpenParcel" then
+        openParcel(player, slotIndex)
+    elseif action == "RequestSlots" then
+        sendSlotSync(player)
+    end
+end)
+
+Players.PlayerAdded:Connect(function(player)
+    task.defer(function()
+        sendSlotSync(player)
+    end)
+end)
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="Script" referent="20">
+          <Properties>
+            <string name="Name">ZoneUnlock</string>
+            <token name="RunContext">0</token>
+            <string name="Source">local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+
+local UIEvent = ReplicatedStorage:WaitForChild("UIEvent") :: RemoteEvent
+
+local gameSystemsFolder = assert(script.Parent, "ZoneUnlock must be under GameSystems")
+local serverFolder = assert(gameSystemsFolder.Parent, "GameSystems folder must be under Server")
+local playersFolder = serverFolder:WaitForChild("Players")
+local playerManagerModule = playersFolder:WaitForChild("PlayerManagerModule") :: ModuleScript
+local PlayerManager = require(playerManagerModule)
+PlayerManager.Init()
+
+local function findPrompt(container)
+    if not container then
+        return nil
+    end
+
+    if container:IsA("ProximityPrompt") then
+        return container
+    end
+
+    return container:FindFirstChildOfClass("ProximityPrompt") or container:FindFirstChild("ProximityPrompt", true)
+end
+
+local function inferZoneFromPrompt(prompt)
+    local current = prompt.Parent
+    while current and current ~= workspace do
+        local lowered = string.lower(current.Name)
+        if string.find(lowered, "risk") then
+            return "RiskZone"
+        end
+        if string.find(lowered, "extreme") then
+            return "ExtremeZone"
+        end
+        current = current.Parent
+    end
+
+    local promptName = string.lower(prompt.Name)
+    if string.find(promptName, "risk") then
+        return "RiskZone"
+    end
+    if string.find(promptName, "extreme") then
+        return "ExtremeZone"
+    end
+
+    return nil
+end
+
+local unlockZone
+
+local function bindPrompt(prompt, zoneName)
+    if not prompt then
+        return false
+    end
+
+    prompt.Triggered:Connect(function(player)
+        unlockZone(player, zoneName)
+    end)
+
+    return true
+end
+
+unlockZone = function(player, zoneName)
+    local playerData = PlayerManager.GetPlayerDataTable()
+    local data = playerData[player]
+    if not data then
+        return
+    end
+
+    if data.UnlockedZones[zoneName] == true then
+        UIEvent:FireClient(player, zoneName .. " already unlocked.")
+        return
+    end
+
+    local cost = data.ZoneCosts[zoneName]
+    if not cost then
+        UIEvent:FireClient(player, "Zone configuration missing.")
+        return
+    end
+
+    if data.Money &lt; cost then
+        UIEvent:FireClient(player, "Not enough money!")
+        return
+    end
+
+    data.Money -= cost
+    data.UnlockedZones[zoneName] = true
+    UIEvent:FireClient(player, zoneName .. " unlocked!")
+end
+
+local zoneGates = Workspace:WaitForChild("ZoneGates")
+local riskZoneGate = zoneGates:FindFirstChild("RiskZoneGate") or zoneGates:FindFirstChild("RiskZoneGates") or zoneGates:FindFirstChild("Riskzongates")
+local extremeZoneGate = zoneGates:FindFirstChild("ExtremeZoneGate") or zoneGates:FindFirstChild("ExtremeZoneGates")
+
+local riskPrompt = findPrompt(riskZoneGate)
+local extremePrompt = findPrompt(extremeZoneGate)
+local allPrompts = {}
+
+if not riskPrompt or not extremePrompt then
+    for _, descendant in ipairs(zoneGates:GetDescendants()) do
+        if descendant:IsA("ProximityPrompt") then
+            table.insert(allPrompts, descendant)
+            local zoneName = inferZoneFromPrompt(descendant)
+            if zoneName == "RiskZone" and not riskPrompt then
+                riskPrompt = descendant
+            elseif zoneName == "ExtremeZone" and not extremePrompt then
+                extremePrompt = descendant
+            end
+        end
+    end
+end
+
+if not riskPrompt or not extremePrompt then
+    for _, prompt in ipairs(allPrompts) do
+        if not riskPrompt then
+            riskPrompt = prompt
+        elseif not extremePrompt and prompt ~= riskPrompt then
+            extremePrompt = prompt
+        end
+
+        if riskPrompt and extremePrompt then
+            break
+        end
+    end
+end
+
+local riskBound = bindPrompt(riskPrompt, "RiskZone")
+local extremeBound = bindPrompt(extremePrompt, "ExtremeZone")
+
+if not riskBound or not extremeBound then
+    zoneGates.DescendantAdded:Connect(function(descendant)
+        if not descendant:IsA("ProximityPrompt") then
+            return
+        end
+
+        if not riskBound and inferZoneFromPrompt(descendant) == "RiskZone" then
+            riskBound = bindPrompt(descendant, "RiskZone")
+            return
+        end
+
+        if not extremeBound and inferZoneFromPrompt(descendant) == "ExtremeZone" then
+            extremeBound = bindPrompt(descendant, "ExtremeZone")
+            return
+        end
+
+        if not riskBound then
+            riskBound = bindPrompt(descendant, "RiskZone")
+        elseif not extremeBound then
+            extremeBound = bindPrompt(descendant, "ExtremeZone")
+        end
+    end)
+
+    task.delay(5, function()
+        if not riskBound then
+            warn("[ZoneUnlock] No ProximityPrompt bound for RiskZone after 5s")
+        end
+        if not extremeBound then
+            warn("[ZoneUnlock] No ProximityPrompt bound for ExtremeZone after 5s")
+        end
+    end)
+end</string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="21">
+        <Properties>
+          <string name="Name">Players</string>
+        </Properties>
+        <Item class="Script" referent="22">
+          <Properties>
+            <string name="Name">PlayerManager</string>
+            <token name="RunContext">0</token>
+            <string name="Source"><![CDATA[local playersFolder = assert(script.Parent, "PlayerManager script must be under Players")
+local playerManagerModule = playersFolder:WaitForChild("PlayerManagerModule") :: ModuleScript
+local PlayerManager = require(playerManagerModule)
+
+PlayerManager.Init()
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="23">
+          <Properties>
+            <string name="Name">PlayerManagerModule</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+local module = {}
+local initialized = false
+local playerData = {}
+
+local playersFolder = assert(script.Parent, "PlayerManagerModule must be parented under Players")
+local serverFolder = assert(playersFolder.Parent, "Players folder must be parented under Server")
+local dataFolder = serverFolder:WaitForChild("Data")
+local dataStoreHandlerModule = dataFolder:WaitForChild("DataStoreHandler") :: ModuleScript
+local playerDataModule = dataFolder:WaitForChild("PlayerData") :: ModuleScript
+
+local DataStoreHandler = require(dataStoreHandlerModule)
+local PlayerData = require(playerDataModule)
+
+local function grantStarterTools(player, data)
+    local toolsFolder = ServerStorage:FindFirstChild("Tools")
+    if not toolsFolder then
+        warn("[PlayerManager] ServerStorage.Tools is missing. Create Tool instances named 'stick' and 'basic bag'.")
+        return
+    end
+
+    for toolName, owned in pairs(data.Tools or {}) do
+        if owned == true then
+            local toolInstance = toolsFolder:FindFirstChild(toolName)
+            if toolInstance and toolInstance:IsA("Tool") then
+                local clone = toolInstance:Clone()
+                clone.Parent = player:WaitForChild("Backpack")
+            else
+                warn(string.format("[PlayerManager] Missing Tool '%s' under ServerStorage.Tools", toolName))
+            end
+        end
+    end
+end
+
+local function onPlayerAdded(player)
+    local loadedData = DataStoreHandler:Load(player)
+    if type(loadedData) ~= "table" then
+        loadedData = PlayerData:GetDefaultData()
+    end
+
+    playerData[player] = loadedData
+    grantStarterTools(player, loadedData)
+end
+
+local function onPlayerRemoving(player)
+    local data = playerData[player]
+    if data then
+        DataStoreHandler:Save(player, data)
+        playerData[player] = nil
+    end
+end
+
+function module.Init()
+    if initialized then
+        return
+    end
+
+    initialized = true
+
+    Players.PlayerAdded:Connect(onPlayerAdded)
+    Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        task.spawn(onPlayerAdded, player)
+    end
+end
+
+function module.GetPlayerDataTable()
+    return playerData
+end
+
+return module
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterGui" referent="24">
+    <Properties>
+      <string name="Name">StarterGui</string>
+    </Properties>
+    <Item class="LocalScript" referent="25">
+      <Properties>
+        <string name="Name">MainUI</string>
+        <string name="Source"><![CDATA[local Players = game:GetService("Players")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local mainUI = playerGui:FindFirstChild("MainUI")
+if not mainUI then
+    mainUI = Instance.new("ScreenGui")
+    mainUI.Name = "MainUI"
+    mainUI.ResetOnSpawn = false
+    mainUI.IgnoreGuiInset = true
+    mainUI.Parent = playerGui
+end
+
+local popup = mainUI:FindFirstChild("Popup")
+if not popup then
+    popup = Instance.new("TextLabel")
+    popup.Name = "Popup"
+    popup.AnchorPoint = Vector2.new(0.5, 0.5)
+    popup.Position = UDim2.fromScale(0.5, 0.5)
+    popup.Size = UDim2.fromOffset(520, 72)
+    popup.BackgroundTransparency = 1
+    popup.TextScaled = true
+    popup.Font = Enum.Font.GothamBold
+    popup.TextColor3 = Color3.fromRGB(255, 60, 60)
+    popup.TextStrokeTransparency = 0.35
+    popup.Text = ""
+    popup.Visible = false
+    popup.Parent = mainUI
+end
+
+local errorSound = popup:FindFirstChild("ErrorSound")
+if not errorSound then
+    errorSound = Instance.new("Sound")
+    errorSound.Name = "ErrorSound"
+    errorSound.SoundId = "rbxassetid://9118828562"
+    errorSound.Volume = 0.8
+    errorSound.Parent = popup
+end
+]]></string>
+      </Properties>
+    </Item>
+    <Item class="LocalScript" referent="26">
+      <Properties>
+        <string name="Name">ParcelUI</string>
+        <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local parcelScreen = playerGui:FindFirstChild("ParcelUI")
+if parcelScreen and not parcelScreen:IsA("ScreenGui") then
+    parcelScreen = nil
+end
+
+if not parcelScreen then
+    parcelScreen = Instance.new("ScreenGui")
+    parcelScreen.Name = "ParcelUI"
+    parcelScreen.ResetOnSpawn = false
+    parcelScreen.IgnoreGuiInset = true
+    parcelScreen.Parent = playerGui
+end
+
+local ParcelEvent = ReplicatedStorage:FindFirstChild("ParcelEvent") or ReplicatedStorage:WaitForChild("ParcelEvent")
+
+local rootFrame = parcelScreen:FindFirstChild("Root")
+if not rootFrame then
+    rootFrame = Instance.new("Frame")
+    rootFrame.Name = "Root"
+    rootFrame.Size = UDim2.fromOffset(360, 320)
+    rootFrame.Position = UDim2.new(1, -380, 0.5, -160)
+    rootFrame.BackgroundColor3 = Color3.fromRGB(35, 35, 35)
+    rootFrame.BorderSizePixel = 0
+    rootFrame.Parent = parcelScreen
+end
+
+local title = rootFrame:FindFirstChild("Title")
+if not title then
+    title = Instance.new("TextLabel")
+    title.Name = "Title"
+    title.Size = UDim2.new(1, -20, 0, 28)
+    title.Position = UDim2.fromOffset(10, 8)
+    title.BackgroundTransparency = 1
+    title.Text = "Parcels"
+    title.TextColor3 = Color3.fromRGB(255, 255, 255)
+    title.TextXAlignment = Enum.TextXAlignment.Left
+    title.Font = Enum.Font.GothamBold
+    title.TextSize = 20
+    title.Parent = rootFrame
+end
+
+local messageLabel = rootFrame:FindFirstChild("Message")
+if not messageLabel then
+    messageLabel = Instance.new("TextLabel")
+    messageLabel.Name = "Message"
+    messageLabel.Size = UDim2.new(1, -20, 0, 20)
+    messageLabel.Position = UDim2.fromOffset(10, 36)
+    messageLabel.BackgroundTransparency = 1
+    messageLabel.Text = ""
+    messageLabel.TextColor3 = Color3.fromRGB(255, 221, 87)
+    messageLabel.TextXAlignment = Enum.TextXAlignment.Left
+    messageLabel.Font = Enum.Font.Gotham
+    messageLabel.TextSize = 14
+    messageLabel.Parent = rootFrame
+end
+
+local slotsFrame = rootFrame:FindFirstChild("Slots")
+if not slotsFrame then
+    slotsFrame = Instance.new("Frame")
+    slotsFrame.Name = "Slots"
+    slotsFrame.Size = UDim2.new(1, -20, 1, -70)
+    slotsFrame.Position = UDim2.fromOffset(10, 60)
+    slotsFrame.BackgroundTransparency = 1
+    slotsFrame.Parent = rootFrame
+end
+
+local grid = slotsFrame:FindFirstChildOfClass("UIGridLayout")
+if not grid then
+    grid = Instance.new("UIGridLayout")
+    grid.CellPadding = UDim2.fromOffset(8, 8)
+    grid.CellSize = UDim2.fromOffset(106, 54)
+    grid.FillDirectionMaxCells = 3
+    grid.SortOrder = Enum.SortOrder.LayoutOrder
+    grid.Parent = slotsFrame
+end
+
+local slotButtons = table.create(10)
+local slotOccupied = table.create(10)
+
+local function setSlotVisual(slotIndex)
+    local button = slotButtons[slotIndex]
+    if not button then
+        return
+    end
+
+    if slotOccupied[slotIndex] then
+        button.Text = string.format("Slot %d\nParcel", slotIndex)
+        button.BackgroundColor3 = Color3.fromRGB(55, 120, 75)
+    else
+        button.Text = string.format("Slot %d\nEmpty", slotIndex)
+        button.BackgroundColor3 = Color3.fromRGB(65, 65, 65)
+    end
+end
+
+for slotIndex = 1, 10 do
+    local button = slotsFrame:FindFirstChild("Slot" .. slotIndex)
+    if not button then
+        button = Instance.new("TextButton")
+        button.Name = "Slot" .. slotIndex
+        button.AutoButtonColor = true
+        button.LayoutOrder = slotIndex
+        button.TextWrapped = true
+        button.Font = Enum.Font.Gotham
+        button.TextSize = 14
+        button.TextColor3 = Color3.fromRGB(255, 255, 255)
+        button.Parent = slotsFrame
+    end
+
+    slotButtons[slotIndex] = button
+    slotOccupied[slotIndex] = false
+    setSlotVisual(slotIndex)
+
+    button.MouseButton1Click:Connect(function()
+        if slotOccupied[slotIndex] then
+            ParcelEvent:FireServer("OpenParcel", slotIndex)
+        end
+    end)
+end
+
+local function showMessage(text)
+    messageLabel.Text = text
+    task.delay(2, function()
+        if messageLabel.Text == text then
+            messageLabel.Text = ""
+        end
+    end)
+end
+
+ParcelEvent.OnClientEvent:Connect(function(action, ...)
+    if action == "SlotsSync" then
+        local slotState = ...
+        if type(slotState) == "table" then
+            for i = 1, 10 do
+                slotOccupied[i] = slotState[i] == true
+                setSlotVisual(i)
+            end
+        end
+        return
+    end
+
+    if action == "ParcelOpened" then
+        local slotIndex, traitName, rarity = ...
+        if type(slotIndex) == "number" and slotIndex >= 1 and slotIndex <= 10 then
+            slotOccupied[slotIndex] = false
+            setSlotVisual(slotIndex)
+        end
+
+        local traitText = tostring(traitName)
+        local rarityText = tostring(rarity)
+        showMessage(string.format("Unlocked trait: %s (rarity %s)", traitText, rarityText))
+        print(string.format("Unlocked trait: %s (rarity %s)", traitText, rarityText))
+    end
+end)
+
+ParcelEvent:FireServer("RequestSlots")
+]]></string>
+      </Properties>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="27">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="28">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="29">
+        <Properties>
+          <string name="Name">Client</string>
+        </Properties>
+        <Item class="LocalScript" referent="30">
+          <Properties>
+            <string name="Name">Controls</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="LocalScript" referent="31">
+          <Properties>
+            <string name="Name">Effects</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="LocalScript" referent="32">
+          <Properties>
+            <string name="Name">UIController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local mainUI = playerGui:FindFirstChild("MainUI")
+if not mainUI then
+	mainUI = Instance.new("ScreenGui")
+	mainUI.Name = "MainUI"
+	mainUI.ResetOnSpawn = false
+	mainUI.Parent = playerGui
+end
+
+local popup = mainUI:FindFirstChild("Popup")
+if not popup then
+	local misplacedPopup = playerGui:FindFirstChild("Popup")
+	if misplacedPopup and misplacedPopup:IsA("TextLabel") then
+		popup = misplacedPopup
+		popup.Parent = mainUI
+	else
+		popup = Instance.new("TextLabel")
+		popup.Name = "Popup"
+		popup.AnchorPoint = Vector2.new(0.5, 0.5)
+		popup.Position = UDim2.fromScale(0.5, 0.5)
+		popup.Size = UDim2.fromOffset(520, 72)
+		popup.BackgroundTransparency = 1
+		popup.TextScaled = true
+		popup.Font = Enum.Font.GothamBold
+		popup.TextColor3 = Color3.fromRGB(255, 60, 60)
+		popup.TextStrokeTransparency = 0.35
+		popup.Visible = false
+		popup.Parent = mainUI
+	end
+end
+
+local errorSound = popup:FindFirstChild("ErrorSound") or mainUI:FindFirstChild("ErrorSound")
+if not errorSound then
+	errorSound = Instance.new("Sound")
+	errorSound.Name = "ErrorSound"
+	errorSound.SoundId = "rbxassetid://9118828562"
+	errorSound.Volume = 0.8
+	errorSound.Parent = popup
+end
+
+local UIEvent = ReplicatedStorage:WaitForChild("UIEvent") :: RemoteEvent
+
+local fadeInTweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local fadeOutTweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+
+local popupToken = 0
+
+local function showPopup(message)
+	popupToken += 1
+	local token = popupToken
+
+	popup.Text = tostring(message)
+	popup.Visible = true
+	popup.TextTransparency = 1
+
+	if errorSound and errorSound:IsA("Sound") then
+		errorSound:Play()
+	end
+
+	local fadeIn = TweenService:Create(popup, fadeInTweenInfo, {
+		TextTransparency = 0,
+	})
+	fadeIn:Play()
+	fadeIn.Completed:Wait()
+
+	task.wait(1.5)
+	if token ~= popupToken then
+		return
+	end
+
+	local fadeOut = TweenService:Create(popup, fadeOutTweenInfo, {
+		TextTransparency = 1,
+	})
+	fadeOut:Play()
+	fadeOut.Completed:Wait()
+
+	if token == popupToken then
+		popup.Visible = false
+	end
+end
+
+UIEvent.OnClientEvent:Connect(showPopup)
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+</roblox>

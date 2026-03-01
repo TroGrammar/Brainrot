@@ -1,0 +1,629 @@
+{
+    "ClassName":  "Model",
+    "Children":  [
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview01",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -210,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -210,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -210,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -210,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview02",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -150,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -150,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -150,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -150,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview03",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -90,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -90,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -90,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -90,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview04",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -30,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -30,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -30,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  -30,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview05",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  30,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  30,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  30,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  30,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview06",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  90,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  90,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  90,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  90,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview07",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  150,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  150,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  150,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  150,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     },
+                     {
+                         "ClassName":  "Model",
+                         "Name":  "BasePreview08",
+                         "Children":  [
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "Platform",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              40,
+                                                                              2.4,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  210,
+                                                                                  0.8,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "CentrePath",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Size":  [
+                                                                              7,
+                                                                              0.25,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  210,
+                                                                                  2.12,
+                                                                                  0
+                                                                              ]
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "Part",
+                                              "Name":  "PathGlow",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "CanCollide":  false,
+                                                                 "Size":  [
+                                                                              8,
+                                                                              0.1,
+                                                                              44
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  210,
+                                                                                  2.3,
+                                                                                  0
+                                                                              ],
+                                                                 "Transparency":  0.78
+                                                             }
+                                          },
+                                          {
+                                              "ClassName":  "SpawnLocation",
+                                              "Name":  "Spawn",
+                                              "Properties":  {
+                                                                 "Anchored":  true,
+                                                                 "Neutral":  true,
+                                                                 "Size":  [
+                                                                              6,
+                                                                              1,
+                                                                              6
+                                                                          ],
+                                                                 "Position":  [
+                                                                                  210,
+                                                                                  2.6,
+                                                                                  -14
+                                                                              ],
+                                                                 "Transparency":  1
+                                                             }
+                                          }
+                                      ]
+                     }
+                 ]
+}

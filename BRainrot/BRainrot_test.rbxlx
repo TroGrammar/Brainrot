@@ -1,0 +1,1315 @@
+<roblox version="4">
+  <Item class="ReplicatedStorage" referent="0">
+    <Properties>
+      <string name="Name">ReplicatedStorage</string>
+    </Properties>
+    <Item class="Folder" referent="1">
+      <Properties>
+        <string name="Name">Shared</string>
+      </Properties>
+      <Item class="Folder" referent="2">
+        <Properties>
+          <string name="Name">Confgs</string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="3">
+        <Properties>
+          <string name="Name">Events</string>
+        </Properties>
+        <Item class="ModuleScript" referent="4">
+          <Properties>
+            <string name="Name">DeliveryEvent</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="5">
+          <Properties>
+            <string name="Name">TrollEvent</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="6">
+          <Properties>
+            <string name="Name">UIEvent</string>
+            <string name="Source"><![CDATA[local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+local uiEvent = ReplicatedStorage:FindFirstChild("UIEvent")
+
+if not uiEvent then
+	uiEvent = Instance.new("RemoteEvent")
+	uiEvent.Name = "UIEvent"
+	uiEvent.Parent = ReplicatedStorage
+end
+
+return uiEvent
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="7">
+        <Properties>
+          <string name="Name">Modules</string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="ServerScriptService" referent="8">
+    <Properties>
+      <string name="Name">ServerScriptService</string>
+    </Properties>
+    <Item class="Folder" referent="9">
+      <Properties>
+        <string name="Name">Server</string>
+      </Properties>
+      <Item class="Folder" referent="10">
+        <Properties>
+          <string name="Name">Data</string>
+        </Properties>
+        <Item class="ModuleScript" referent="11">
+          <Properties>
+            <string name="Name">DataStoreHandler</string>
+            <string name="Source"><![CDATA[local DataStoreService = game:GetService("DataStoreService")
+
+local dataFolder = assert(script.Parent, "DataStoreHandler must be parented under Data")
+local playerDataModule = dataFolder:WaitForChild("PlayerData") :: ModuleScript
+local PlayerData = require(playerDataModule)
+
+local DataStoreHandler = {}
+local PLAYER_DATASTORE = DataStoreService:GetDataStore("BrainrotPlayerData_v1")
+
+function DataStoreHandler:Load(player)
+	local key = "Player_" .. player.UserId
+	local success, data = pcall(function()
+		return PLAYER_DATASTORE:GetAsync(key)
+	end)
+
+	if success and data ~= nil then
+		return data
+	end
+
+	return PlayerData:GetDefaultData()
+end
+
+function DataStoreHandler:Save(player, data)
+	local key = "Player_" .. player.UserId
+	pcall(function()
+		PLAYER_DATASTORE:SetAsync(key, data)
+	end)
+end
+
+return DataStoreHandler
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="12">
+          <Properties>
+            <string name="Name">PlayerData</string>
+            <string name="Source"><![CDATA[local PlayerData = {}
+
+-- Default data for new players
+PlayerData.DefaultData = {
+    -- Currencies
+    Money = 100,
+    Premium = 0,
+    Tickets = 0,
+
+    -- Upgrades
+    BackpackLevel = 1,
+    ShoesLevel = 1,
+
+    -- Starter tools
+    Tools = {
+        ["basic bag"] = true,
+        ["stick"] = true,
+    },
+}
+
+-- Deep copy utility
+local function deepCopy(tbl)
+    local copy = {}
+    for k, v in pairs(tbl) do
+        if type(v) == "table" then
+            copy[k] = deepCopy(v)
+        else
+            copy[k] = v
+        end
+    end
+    return copy
+end
+
+function PlayerData:GetDefaultData()
+    return deepCopy(self.DefaultData)
+end
+
+return PlayerData
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="13">
+        <Properties>
+          <string name="Name">Delivery</string>
+        </Properties>
+      </Item>
+      <Item class="Folder" referent="14">
+        <Properties>
+          <string name="Name">GameSystems</string>
+        </Properties>
+        <Item class="Script" referent="15">
+          <Properties>
+            <string name="Name">BaseLayout</string>
+            <token name="RunContext">0</token>
+            <string name="Source">local Workspace = game:GetService("Workspace")
+
+local BASE_COUNT = 8
+local BASE_SPACING = 60
+local START_X = -210
+local BASE_Y = 2
+local BASE_Z = 0
+
+local function createBase(origin, parent, baseName)
+	origin = origin or Vector3.new(0, 0, 0)
+
+	local baseFolder = Instance.new("Model")
+	baseFolder.Name = baseName or "PlayerBase"
+	baseFolder.Parent = parent
+
+	local function makePart(name, size, cframe, color, material, transparency)
+		local part = Instance.new("Part")
+		part.Name = name
+		part.Size = size
+		part.CFrame = cframe
+		part.Anchored = true
+		part.Color = color
+		part.Material = material or Enum.Material.SmoothPlastic
+		part.Transparency = transparency or 0
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Parent = baseFolder
+		return part
+	end
+
+	local function makeStudPart(name, size, cframe, color, material, transparency)
+		local part = Instance.new("Part")
+		part.Name = name
+		part.Size = size
+		part.CFrame = cframe
+		part.Anchored = true
+		part.Color = color
+		part.Material = material or Enum.Material.SmoothPlastic
+		part.Transparency = transparency or 0
+		part.TopSurface = Enum.SurfaceType.Studs
+		part.BottomSurface = Enum.SurfaceType.Inlet
+		part.FrontSurface = Enum.SurfaceType.Studs
+		part.BackSurface = Enum.SurfaceType.Studs
+		part.LeftSurface = Enum.SurfaceType.Studs
+		part.RightSurface = Enum.SurfaceType.Studs
+		part.Parent = baseFolder
+		return part
+	end
+
+	local function makeCylinder(name, diameter, height, cframe, color, material, transparency)
+		local part = Instance.new("Part")
+		part.Name = name
+		part.Shape = Enum.PartType.Cylinder
+		part.Size = Vector3.new(height, diameter, diameter)
+		part.CFrame = cframe * CFrame.Angles(0, 0, math.rad(90))
+		part.Anchored = true
+		part.Color = color
+		part.Material = material or Enum.Material.SmoothPlastic
+		part.Transparency = transparency or 0
+		part.TopSurface = Enum.SurfaceType.Smooth
+		part.BottomSurface = Enum.SurfaceType.Smooth
+		part.Parent = baseFolder
+		return part
+	end
+
+	local colorBase = Color3.fromRGB(178, 102, 255)
+	local colorPath = Color3.fromRGB(160, 160, 170)
+	local colorGreen = Color3.fromRGB(0, 200, 50)
+	local colorCyanOuter = Color3.fromRGB(0, 190, 220)
+	local colorCyanInner = Color3.fromRGB(100, 230, 255)
+	local colorGlow = Color3.fromRGB(200, 200, 255)
+
+	local baseWidth = 40
+	local baseLength = 44
+	local baseHeight = 2.4
+
+	makeStudPart(
+		"Platform",
+		Vector3.new(baseWidth, baseHeight, baseLength),
+		CFrame.new(origin + Vector3.new(0, -baseHeight / 2, 0)),
+		colorBase,
+		Enum.Material.Plastic
+	)
+
+	local pathWidth = 7
+	makeStudPart(
+		"CentrePath",
+		Vector3.new(pathWidth, 0.25, baseLength),
+		CFrame.new(origin + Vector3.new(0, 0.12, 0)),
+		colorPath,
+		Enum.Material.SmoothPlastic
+	)
+
+	makePart(
+		"PathGlow",
+		Vector3.new(pathWidth + 1, 0.1, baseLength),
+		CFrame.new(origin + Vector3.new(0, 0.3, 0)),
+		colorGlow,
+		Enum.Material.Neon,
+		0.78
+	)
+
+	local greenPlateWidth = 5
+	local greenPlateLength = 6.5
+	local greenPlateHeight = 0.35
+
+	local greenXOffsets = { -(pathWidth / 2 + greenPlateWidth / 2 + 1.5), (pathWidth / 2 + greenPlateWidth / 2 + 1.5) }
+	local laneZOffsets = { -18, -9, 0, 9, 18 }
+
+	for _, xOffset in ipairs(greenXOffsets) do
+		for _, zOffset in ipairs(laneZOffsets) do
+			local greenPlate = Instance.new("Part")
+			greenPlate.Name = "GreenPlate"
+			greenPlate.Size = Vector3.new(greenPlateWidth, greenPlateHeight, greenPlateLength)
+			greenPlate.CFrame = CFrame.new(origin + Vector3.new(xOffset, greenPlateHeight / 2 + 0.02, zOffset))
+			greenPlate.Anchored = true
+			greenPlate.Color = colorGreen
+			greenPlate.Material = Enum.Material.Neon
+			greenPlate.Transparency = 0
+			greenPlate.TopSurface = Enum.SurfaceType.Studs
+			greenPlate.BottomSurface = Enum.SurfaceType.Smooth
+			greenPlate.Parent = baseFolder
+
+			local halo = Instance.new("Part")
+			halo.Name = "GreenHalo"
+			halo.Size = Vector3.new(greenPlateWidth + 1.5, 0.05, greenPlateLength + 1.5)
+			halo.CFrame = CFrame.new(origin + Vector3.new(xOffset, 0.03, zOffset))
+			halo.Anchored = true
+			halo.Color = Color3.fromRGB(80, 255, 100)
+			halo.Material = Enum.Material.Neon
+			halo.Transparency = 0.6
+			halo.TopSurface = Enum.SurfaceType.Smooth
+			halo.BottomSurface = Enum.SurfaceType.Smooth
+			halo.CanCollide = false
+			halo.Parent = baseFolder
+		end
+	end
+
+	local outerDiameter = 8.0
+	local innerDiameter = 6.2
+	local outerHeight = 0.5
+	local innerHeight = 0.4
+
+	local discXOffsets = { -(baseWidth / 2 - outerDiameter / 2 - 0.5), (baseWidth / 2 - outerDiameter / 2 - 0.5) }
+
+	for _, xOffset in ipairs(discXOffsets) do
+		for _, zOffset in ipairs(laneZOffsets) do
+			local outerCf = CFrame.new(origin + Vector3.new(xOffset, outerHeight / 2 + 0.02, zOffset))
+			makeCylinder("BrainrotRing", outerDiameter, outerHeight, outerCf, colorCyanOuter, Enum.Material.SmoothPlastic, 0)
+
+			local innerCf = CFrame.new(origin + Vector3.new(xOffset, innerHeight / 2 + outerHeight + 0.02, zOffset))
+			makeCylinder("BrainrotFill", innerDiameter, innerHeight, innerCf, colorCyanInner, Enum.Material.Neon, 0.1)
+		end
+	end
+
+	local trimHeight = baseHeight + 0.1
+	local trimThickness = 0.6
+	local trimColor = Color3.fromRGB(150, 80, 220)
+
+	for _, zSign in ipairs({ -1, 1 }) do
+		makePart(
+			"Trim_FB",
+			Vector3.new(baseWidth + trimThickness * 2, trimHeight, trimThickness),
+			CFrame.new(origin + Vector3.new(0, -baseHeight / 2, zSign * (baseLength / 2 + trimThickness / 2))),
+			trimColor,
+			Enum.Material.SmoothPlastic
+		)
+	end
+
+	for _, xSign in ipairs({ -1, 1 }) do
+		makePart(
+			"Trim_LR",
+			Vector3.new(trimThickness, trimHeight, baseLength),
+			CFrame.new(origin + Vector3.new(xSign * (baseWidth / 2 + trimThickness / 2), -baseHeight / 2, 0)),
+			trimColor,
+			Enum.Material.SmoothPlastic
+		)
+	end
+
+	local spawn = Instance.new("SpawnLocation")
+	spawn.Name = "Spawn"
+	spawn.Anchored = true
+	spawn.Neutral = true
+	spawn.Size = Vector3.new(6, 1, 6)
+	spawn.Position = origin + Vector3.new(0, 0.6, -14)
+	spawn.Parent = baseFolder
+
+	return baseFolder
+end
+
+local basesFolder = Workspace:FindFirstChild("Bases")
+if not basesFolder then
+	basesFolder = Instance.new("Folder")
+	basesFolder.Name = "Bases"
+	basesFolder.Parent = Workspace
+end
+
+for _, child in ipairs(basesFolder:GetChildren()) do
+	child:Destroy()
+end
+
+for index = 1, BASE_COUNT do
+	local x = START_X + (index - 1) * BASE_SPACING
+	local origin = Vector3.new(x, BASE_Y, BASE_Z)
+	createBase(origin, basesFolder, string.format("Base%02d", index))
+end</string>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Folder" referent="16">
+        <Properties>
+          <string name="Name">Players</string>
+        </Properties>
+        <Item class="Script" referent="17">
+          <Properties>
+            <string name="Name">PlayerManager</string>
+            <token name="RunContext">0</token>
+            <string name="Source"><![CDATA[local playersFolder = assert(script.Parent, "PlayerManager script must be under Players")
+local playerManagerModule = playersFolder:WaitForChild("PlayerManagerModule") :: ModuleScript
+local PlayerManager = require(playerManagerModule)
+
+PlayerManager.Init()
+]]></string>
+          </Properties>
+        </Item>
+        <Item class="ModuleScript" referent="18">
+          <Properties>
+            <string name="Name">PlayerManagerModule</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+local module = {}
+local initialized = false
+local playerData = {}
+
+local playersFolder = assert(script.Parent, "PlayerManagerModule must be parented under Players")
+local serverFolder = assert(playersFolder.Parent, "Players folder must be parented under Server")
+local dataFolder = serverFolder:WaitForChild("Data")
+local dataStoreHandlerModule = dataFolder:WaitForChild("DataStoreHandler") :: ModuleScript
+local playerDataModule = dataFolder:WaitForChild("PlayerData") :: ModuleScript
+
+local DataStoreHandler = require(dataStoreHandlerModule)
+local PlayerData = require(playerDataModule)
+
+local function grantStarterTools(player, data)
+    local toolsFolder = ServerStorage:FindFirstChild("Tools")
+    if not toolsFolder then
+        warn("[PlayerManager] ServerStorage.Tools is missing. Create Tool instances named 'stick' and 'basic bag'.")
+        return
+    end
+
+    for toolName, owned in pairs(data.Tools or {}) do
+        if owned == true then
+            local toolInstance = toolsFolder:FindFirstChild(toolName)
+            if toolInstance and toolInstance:IsA("Tool") then
+                local clone = toolInstance:Clone()
+                clone.Parent = player:WaitForChild("Backpack")
+            else
+                warn(string.format("[PlayerManager] Missing Tool '%s' under ServerStorage.Tools", toolName))
+            end
+        end
+    end
+end
+
+local function onPlayerAdded(player)
+    local loadedData = DataStoreHandler:Load(player)
+    if type(loadedData) ~= "table" then
+        loadedData = PlayerData:GetDefaultData()
+    end
+
+    playerData[player] = loadedData
+    grantStarterTools(player, loadedData)
+end
+
+local function onPlayerRemoving(player)
+    local data = playerData[player]
+    if data then
+        DataStoreHandler:Save(player, data)
+        playerData[player] = nil
+    end
+end
+
+function module.Init()
+    if initialized then
+        return
+    end
+
+    initialized = true
+
+    Players.PlayerAdded:Connect(onPlayerAdded)
+    Players.PlayerRemoving:Connect(onPlayerRemoving)
+
+    for _, player in ipairs(Players:GetPlayers()) do
+        task.spawn(onPlayerAdded, player)
+    end
+end
+
+function module.GetPlayerDataTable()
+    return playerData
+end
+
+return module
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterGui" referent="19">
+    <Properties>
+      <string name="Name">StarterGui</string>
+    </Properties>
+    <Item class="LocalScript" referent="20">
+      <Properties>
+        <string name="Name">MainUI</string>
+        <string name="Source"></string>
+      </Properties>
+    </Item>
+    <Item class="Folder" referent="21">
+      <Properties>
+        <string name="Name">Screens</string>
+      </Properties>
+      <Item class="LocalScript" referent="22">
+        <Properties>
+          <string name="Name">MainUI</string>
+          <string name="Source"><![CDATA[local Players = game:GetService("Players")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local mainUI = playerGui:FindFirstChild("MainUI")
+if not mainUI then
+    mainUI = Instance.new("ScreenGui")
+    mainUI.Name = "MainUI"
+    mainUI.ResetOnSpawn = false
+    mainUI.IgnoreGuiInset = true
+    mainUI.Parent = playerGui
+end
+
+local popup = mainUI:FindFirstChild("Popup")
+if not popup then
+    popup = Instance.new("TextLabel")
+    popup.Name = "Popup"
+    popup.AnchorPoint = Vector2.new(0.5, 0.5)
+    popup.Position = UDim2.fromScale(0.5, 0.5)
+    popup.Size = UDim2.fromOffset(520, 72)
+    popup.BackgroundTransparency = 1
+    popup.TextScaled = true
+    popup.Font = Enum.Font.GothamBold
+    popup.TextColor3 = Color3.fromRGB(255, 60, 60)
+    popup.TextStrokeTransparency = 0.35
+    popup.Text = ""
+    popup.Visible = false
+    popup.Parent = mainUI
+end
+
+local errorSound = popup:FindFirstChild("ErrorSound")
+if not errorSound then
+    errorSound = Instance.new("Sound")
+    errorSound.Name = "ErrorSound"
+    errorSound.SoundId = "rbxassetid://9118828562"
+    errorSound.Volume = 0.8
+    errorSound.Parent = popup
+end
+]]></string>
+        </Properties>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="StarterPlayer" referent="23">
+    <Properties>
+      <string name="Name">StarterPlayer</string>
+    </Properties>
+    <Item class="StarterPlayerScripts" referent="24">
+      <Properties>
+        <string name="Name">StarterPlayerScripts</string>
+      </Properties>
+      <Item class="Folder" referent="25">
+        <Properties>
+          <string name="Name">Client</string>
+        </Properties>
+        <Item class="LocalScript" referent="26">
+          <Properties>
+            <string name="Name">Controls</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="LocalScript" referent="27">
+          <Properties>
+            <string name="Name">Effects</string>
+            <string name="Source"></string>
+          </Properties>
+        </Item>
+        <Item class="LocalScript" referent="28">
+          <Properties>
+            <string name="Name">UIController</string>
+            <string name="Source"><![CDATA[local Players = game:GetService("Players")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+local mainUI = playerGui:FindFirstChild("MainUI")
+if not mainUI then
+	mainUI = Instance.new("ScreenGui")
+	mainUI.Name = "MainUI"
+	mainUI.ResetOnSpawn = false
+	mainUI.Parent = playerGui
+end
+
+local popup = mainUI:FindFirstChild("Popup")
+if not popup then
+	local misplacedPopup = playerGui:FindFirstChild("Popup")
+	if misplacedPopup and misplacedPopup:IsA("TextLabel") then
+		popup = misplacedPopup
+		popup.Parent = mainUI
+	else
+		popup = Instance.new("TextLabel")
+		popup.Name = "Popup"
+		popup.AnchorPoint = Vector2.new(0.5, 0.5)
+		popup.Position = UDim2.fromScale(0.5, 0.5)
+		popup.Size = UDim2.fromOffset(520, 72)
+		popup.BackgroundTransparency = 1
+		popup.TextScaled = true
+		popup.Font = Enum.Font.GothamBold
+		popup.TextColor3 = Color3.fromRGB(255, 60, 60)
+		popup.TextStrokeTransparency = 0.35
+		popup.Visible = false
+		popup.Parent = mainUI
+	end
+end
+
+local errorSound = popup:FindFirstChild("ErrorSound") or mainUI:FindFirstChild("ErrorSound")
+if not errorSound then
+	errorSound = Instance.new("Sound")
+	errorSound.Name = "ErrorSound"
+	errorSound.SoundId = "rbxassetid://9118828562"
+	errorSound.Volume = 0.8
+	errorSound.Parent = popup
+end
+
+local UIEvent = ReplicatedStorage:WaitForChild("UIEvent") :: RemoteEvent
+
+local fadeInTweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+local fadeOutTweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+
+local popupToken = 0
+
+local function showPopup(message)
+	popupToken += 1
+	local token = popupToken
+
+	popup.Text = tostring(message)
+	popup.Visible = true
+	popup.TextTransparency = 1
+
+	if errorSound and errorSound:IsA("Sound") then
+		errorSound:Play()
+	end
+
+	local fadeIn = TweenService:Create(popup, fadeInTweenInfo, {
+		TextTransparency = 0,
+	})
+	fadeIn:Play()
+	fadeIn.Completed:Wait()
+
+	task.wait(1.5)
+	if token ~= popupToken then
+		return
+	end
+
+	local fadeOut = TweenService:Create(popup, fadeOutTweenInfo, {
+		TextTransparency = 1,
+	})
+	fadeOut:Play()
+	fadeOut.Completed:Wait()
+
+	if token == popupToken then
+		popup.Visible = false
+	end
+end
+
+UIEvent.OnClientEvent:Connect(showPopup)
+]]></string>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+  </Item>
+  <Item class="Workspace" referent="29">
+    <Properties>
+      <string name="Name">Workspace</string>
+      <bool name="NeedsPivotMigration">false</bool>
+    </Properties>
+    <Item class="Folder" referent="30">
+      <Properties>
+        <string name="Name">Bases</string>
+      </Properties>
+      <Item class="Model" referent="31">
+        <Properties>
+          <string name="Name">BasesPreview</string>
+          <bool name="NeedsPivotMigration">false</bool>
+        </Properties>
+        <Item class="Model" referent="32">
+          <Properties>
+            <string name="Name">BasePreview01</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="33">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-210</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="34">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-210</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="35">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>-210</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="36">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>-210</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="37">
+          <Properties>
+            <string name="Name">BasePreview02</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="38">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-150</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="39">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-150</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="40">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>-150</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="41">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>-150</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="42">
+          <Properties>
+            <string name="Name">BasePreview03</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="43">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-90</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="44">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-90</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="45">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>-90</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="46">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>-90</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="47">
+          <Properties>
+            <string name="Name">BasePreview04</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="48">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-30</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="49">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>-30</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="50">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>-30</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="51">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>-30</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="52">
+          <Properties>
+            <string name="Name">BasePreview05</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="53">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>30</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="54">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>30</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="55">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>30</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="56">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>30</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="57">
+          <Properties>
+            <string name="Name">BasePreview06</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="58">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>90</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="59">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>90</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="60">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>90</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="61">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>90</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="62">
+          <Properties>
+            <string name="Name">BasePreview07</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="63">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>150</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="64">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>150</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="65">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>150</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="66">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>150</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+        <Item class="Model" referent="67">
+          <Properties>
+            <string name="Name">BasePreview08</string>
+            <bool name="NeedsPivotMigration">false</bool>
+          </Properties>
+          <Item class="Part" referent="68">
+            <Properties>
+              <string name="Name">Platform</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>210</X>
+                <Y>0.8</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>40</X>
+                <Y>2.4</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="69">
+            <Properties>
+              <string name="Name">CentrePath</string>
+              <bool name="Anchored">true</bool>
+              <Vector3 name="Position">
+                <X>210</X>
+                <Y>2.12</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>7</X>
+                <Y>0.25</Y>
+                <Z>44</Z>
+              </Vector3>
+            </Properties>
+          </Item>
+          <Item class="Part" referent="70">
+            <Properties>
+              <string name="Name">PathGlow</string>
+              <bool name="Anchored">true</bool>
+              <bool name="CanCollide">false</bool>
+              <Vector3 name="Position">
+                <X>210</X>
+                <Y>2.3</Y>
+                <Z>0</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>8</X>
+                <Y>0.1</Y>
+                <Z>44</Z>
+              </Vector3>
+              <float name="Transparency">0.78</float>
+            </Properties>
+          </Item>
+          <Item class="SpawnLocation" referent="71">
+            <Properties>
+              <string name="Name">Spawn</string>
+              <bool name="Anchored">true</bool>
+              <bool name="Neutral">true</bool>
+              <Vector3 name="Position">
+                <X>210</X>
+                <Y>2.6</Y>
+                <Z>-14</Z>
+              </Vector3>
+              <Vector3 name="size">
+                <X>6</X>
+                <Y>1</Y>
+                <Z>6</Z>
+              </Vector3>
+              <float name="Transparency">1</float>
+            </Properties>
+          </Item>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="72">
+      <Properties>
+        <string name="Name">Hazards</string>
+      </Properties>
+      <Item class="Model" referent="73">
+        <Properties>
+          <string name="Name">SlipperyTest</string>
+          <bool name="NeedsPivotMigration">false</bool>
+        </Properties>
+        <Item class="Part" referent="74">
+          <Properties>
+            <string name="Name">IcePad</string>
+            <bool name="Anchored">true</bool>
+            <Vector3 name="Position">
+              <X>70</X>
+              <Y>2.5</Y>
+              <Z>0</Z>
+            </Vector3>
+            <Vector3 name="size">
+              <X>20</X>
+              <Y>1</Y>
+              <Z>20</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+      <Item class="Model" referent="75">
+        <Properties>
+          <string name="Name">WindTest</string>
+          <bool name="NeedsPivotMigration">false</bool>
+        </Properties>
+        <Item class="Part" referent="76">
+          <Properties>
+            <string name="Name">WindPad</string>
+            <bool name="Anchored">true</bool>
+            <Vector3 name="Position">
+              <X>-70</X>
+              <Y>2.5</Y>
+              <Z>0</Z>
+            </Vector3>
+            <Vector3 name="size">
+              <X>20</X>
+              <Y>1</Y>
+              <Z>20</Z>
+            </Vector3>
+          </Properties>
+        </Item>
+      </Item>
+    </Item>
+    <Item class="Folder" referent="77">
+      <Properties>
+        <string name="Name">Zones</string>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
